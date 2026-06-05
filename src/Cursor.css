@@ -1,13 +1,4 @@
-/* ══════════════════════════════════════
-   CURSEUR GLOBAL — Tracteur
-══════════════════════════════════════ */
 
-
-/* ══════════════════════════════════════
-   CURSEUR PAGE BUNGALOWS — Maison
-   Appliqué via la classe .page-bungalows
-   sur le wrapper de Bungalows.jsx
-══════════════════════════════════════ */
 .page-bungalows *,
 .page-bungalows *::before,
 .page-bungalows *::after {
