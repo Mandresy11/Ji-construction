@@ -13,16 +13,14 @@ const Hero = () => {
   const intervalRef = useRef(null);
 
   useEffect(() => {
-    // Animation d'entrée au montage du composant
     const t = setTimeout(() => setMounted(true), 80);
     
-    // Boucle de rotation du texte d'accroche central
     intervalRef.current = setInterval(() => {
       setIsAnimating(true);
       setTimeout(() => {
         setWordIndex(i => (i + 1) % ROTATING_WORDS.length);
         setIsAnimating(false);
-      }, 380); // Durée du fade-out avant le switch du mot
+      }, 380);
     }, 2800);
     
     return () => { clearInterval(intervalRef.current); clearTimeout(t); };
@@ -54,25 +52,25 @@ const Hero = () => {
               transform: hovered === 'btp' ? 'scale(1.06)' : 'scale(1.01)',
             }}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0f1e] via-[#0a0f1e]/60 to-[#0a0f1e]/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0f1e] via-[#0a0f1e]/70 to-[#0a0f1e]/30 md:via-[#0a0f1e]/60" />
           <div
             className="absolute inset-0 bg-amber-500/10 transition-opacity duration-500"
             style={{ opacity: hovered === 'btp' ? 1 : 0 }}
           />
 
           {/* Contenu bas de page */}
-          <div className="absolute bottom-0 left-0 right-0 p-6 md:p-10 lg:p-12" style={{ paddingBottom: '2.5rem' }}>
-            <div className="flex items-center gap-2 mb-3">
+          <div className="absolute bottom-0 left-0 right-0 p-6 md:p-10 lg:p-12 z-10" style={{ paddingBottom: '2rem' }}>
+            <div className="flex items-center gap-2 mb-2 md:mb-3">
               <div className="w-6 h-[2px] bg-amber-500" />
-              <span className="text-amber-500 text-[10px] font-bold tracking-[0.25em] uppercase">
+              <span className="text-amber-500 text-[9px] md:text-[10px] font-bold tracking-[0.25em] uppercase">
                 Gros Œuvre & Rénovation
               </span>
             </div>
             <h2
-              className="text-white font-black uppercase leading-none mb-5"
+              className="text-white font-black uppercase leading-none mb-4 md:mb-5"
               style={{
                 fontFamily: "'Oswald', sans-serif",
-                fontSize: hovered === 'btp' ? 'clamp(2.5rem, 5vw, 4.5rem)' : 'clamp(2rem, 3.5vw, 3.5rem)',
+                fontSize: hovered === 'btp' ? 'clamp(2rem, 5vw, 4.5rem)' : 'clamp(1.75rem, 3.5vw, 3.5rem)',
                 transition: 'font-size 0.5s ease',
               }}
             >
@@ -80,11 +78,11 @@ const Hero = () => {
             </h2>
             <Link
               to="/prestations"
-              className="inline-flex items-center gap-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[11px] tracking-widest uppercase px-6 py-3.5 transition-all duration-200"
+              className="inline-flex items-center gap-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[10px] md:text-[11px] tracking-widest uppercase px-5 py-3 md:px-6 md:py-3.5 transition-all duration-200"
               style={{
                 clipPath: 'polygon(0 0, 100% 0, 96% 100%, 0 100%)',
-                opacity: hovered === 'btp' ? 1 : 0.85,
-                transform: hovered === 'btp' ? 'translateY(0)' : 'translateY(4px)',
+                opacity: hovered === 'btp' ? 1 : 0.9,
+                transform: hovered === 'btp' ? 'translateY(0)' : 'translateY(2px)',
                 transition: 'opacity 0.3s, transform 0.3s',
               }}
             >
@@ -98,7 +96,7 @@ const Hero = () => {
           />
         </div>
 
-        {/* Séparateur visuel mobile */}
+        {/* Separateur visuel mobile */}
         <div className="block md:hidden w-full h-px bg-white/10 shrink-0 z-10" />
 
         {/* Panel de droite : Activités Modules / Bungalows */}
@@ -118,24 +116,24 @@ const Hero = () => {
               transform: hovered === 'bungalow' ? 'scale(1.06)' : 'scale(1.01)',
             }}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0f1e] via-[#0a0f1e]/60 to-[#0a0f1e]/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0f1e] via-[#0a0f1e]/70 to-[#0a0f1e]/30 md:via-[#0a0f1e]/60" />
           <div
             className="absolute inset-0 bg-emerald-500/10 transition-opacity duration-500"
             style={{ opacity: hovered === 'bungalow' ? 1 : 0 }}
           />
 
-          <div className="absolute bottom-0 left-0 right-0 p-6 md:p-10 lg:p-12" style={{ paddingBottom: '2.5rem' }}>
-            <div className="flex items-center gap-2 mb-3">
+          <div className="absolute bottom-0 left-0 right-0 p-6 md:p-10 lg:p-12 z-10" style={{ paddingBottom: '2rem' }}>
+            <div className="flex items-center gap-2 mb-2 md:mb-3">
               <div className="w-6 h-[2px] bg-emerald-400" />
-              <span className="text-emerald-400 text-[10px] font-bold tracking-[0.25em] uppercase">
+              <span className="text-emerald-400 text-[9px] md:text-[10px] font-bold tracking-[0.25em] uppercase">
                 Espaces Clé en Main
               </span>
             </div>
             <h2
-              className="text-white font-black uppercase leading-none mb-5"
+              className="text-white font-black uppercase leading-none mb-4 md:mb-5"
               style={{
                 fontFamily: "'Oswald', sans-serif",
-                fontSize: hovered === 'bungalow' ? 'clamp(2.5rem, 5vw, 4.5rem)' : 'clamp(2rem, 3.5vw, 3.5rem)',
+                fontSize: hovered === 'bungalow' ? 'clamp(2rem, 5vw, 4.5rem)' : 'clamp(1.75rem, 3.5vw, 3.5rem)',
                 transition: 'font-size 0.5s ease',
               }}
             >
@@ -143,10 +141,10 @@ const Hero = () => {
             </h2>
             <Link
               to="/bungalows"
-              className="inline-flex items-center gap-3 border-2 border-emerald-400 text-emerald-400 hover:bg-emerald-400 hover:text-slate-950 font-bold text-[11px]  uppercase px-6 py-3.5 transition-all duration-200"
+              className="inline-flex items-center gap-3 border-2 border-emerald-400 text-emerald-400 hover:bg-emerald-400 hover:text-slate-950 font-bold text-[10px] md:text-[11px] uppercase px-5 py-3 md:px-6 md:py-3.5 transition-all duration-200"
               style={{
-                opacity: hovered === 'bungalow' ? 1 : 0.85,
-                transform: hovered === 'bungalow' ? 'translateY(0)' : 'translateY(4px)',
+                opacity: hovered === 'bungalow' ? 1 : 0.9,
+                transform: hovered === 'bungalow' ? 'translateY(0)' : 'translateY(2px)',
                 transition: 'opacity 0.3s, transform 0.3s',
               }}
             >
@@ -156,12 +154,10 @@ const Hero = () => {
         </div>
       </div>
 
-      {/* Superposition du texte de marque central (Ancré dans le tiers supérieur pour éviter les chevauchements) */}
       <div
-        className="absolute inset-0 z-20 flex flex-col items-center justify-start pointer-events-none select-none"
+        className="absolute inset-0 z-20 hidden md:flex flex-col items-center justify-start pointer-events-none select-none"
         style={{ paddingTop: 'clamp(4rem, 12vh, 9rem)' }}
       >
-        {/* Masque radial sombre pour isoler et faire ressortir le texte par-dessus les images de fond */}
         <div
           className="absolute"
           style={{
@@ -268,7 +264,7 @@ const Hero = () => {
           BTP · Habitat modulaire · Génie Civil · Livraison clé en main
         </p>
 
-        {/* Actions principales (Lien interactif rétabli via pointer-events-auto) */}
+        {/* Actions principales */}
         <div
           className="relative flex flex-col sm:flex-row items-center gap-3 pointer-events-auto"
           style={{
@@ -277,7 +273,6 @@ const Hero = () => {
             transition: 'opacity 0.7s ease 0.6s, transform 0.7s ease 0.6s',
           }}
         >
-          {/* Action principale : Demande de devis */}
           <Link
             to="/contact"
             className="group inline-flex items-center gap-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-[12px] tracking-[0.18em] uppercase px-8 py-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(245,158,11,0.35)]"
@@ -287,7 +282,6 @@ const Hero = () => {
             Demander un devis gratuit
           </Link>
 
-          {/* Action secondaire : Redirection vers le catalogue prestations */}
           <Link
             to="/prestations"
             className="group inline-flex items-center gap-2.5 border border-white/20 hover:border-white/50 text-slate-300 hover:text-white font-bold text-[11px] tracking-[0.18em] uppercase px-7 py-4 transition-all duration-200 backdrop-blur-sm"
@@ -297,7 +291,7 @@ const Hero = () => {
           </Link>
         </div>
 
-        {/* Badges de réassurance et arguments de confiance */}
+        {/* Badges de réassurance */}
         <div
           className="relative flex items-center gap-5 mt-6 pointer-events-none"
           style={{
@@ -314,7 +308,7 @@ const Hero = () => {
         </div>
       </div>
 
-      {/* Indicateur de défilement vers le bas (Scroll Indicator) */}
+      {/* Indicateur de défilement vers le bas */}
       <div
         className="absolute left-1/2 -translate-x-1/2 z-20 hidden md:flex flex-col items-center gap-2 pointer-events-none"
         style={{
