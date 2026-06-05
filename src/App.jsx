@@ -5,8 +5,7 @@ import Home from './pages/Home';
 import Prestations from './pages/Prestations';
 import Bungalows from './pages/Bungalows';
 import Contact from './pages/Contact';
-import ScrollToTop from './components/layout/ScrollToTop'; // Ajoute l'import
-
+import ScrollToTop from './components/layout/ScrollToTop';
 function App() {
   return (
     <Router>
